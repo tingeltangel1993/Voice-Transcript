@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice Transcriber</string>
+    <string name="share_target_label">Transkribieren</string>
+    <string name="download_channel_name">Modell-Downloads</string>
+    <string name="download_channel_description">Fortschritt beim Herunterladen von Spracherkennungsmodellen</string>
+</resources>

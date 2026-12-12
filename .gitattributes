@@ -1,0 +1,11 @@
+*.opus binary
+*.ogg binary
+*.m4a binary
+*.mp3 binary
+*.aac binary
+*.webm binary
+*.wav binary
+*.jks binary
+*.jar binary
+gradlew text eol=lf
+*.sh text eol=lf
