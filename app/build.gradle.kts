@@ -27,10 +27,6 @@ android {
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ndk {
-            // arm64-v8a: all current phones (Galaxy S23 Ultra). x86_64: emulator for automated tests.
-            abiFilters += listOf("arm64-v8a", "x86_64")
-        }
     }
 
     signingConfigs {
@@ -44,12 +40,16 @@ android {
 
     buildTypes {
         release {
+            // Phone build: arm64-v8a covers all current phones incl. the Galaxy S23 Ultra.
+            ndk { abiFilters += listOf("arm64-v8a") }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
         debug {
+            // Also x86_64 so the automated tests can run on the emulator.
+            ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
             applicationIdSuffix = ".debug"
         }
     }
@@ -69,6 +69,8 @@ android {
         jniLibs {
             // Native libraries are loaded directly from the APK (no extraction needed).
             useLegacyPackaging = false
+            // Not needed: the app uses the JNI library, which only depends on libonnxruntime.so.
+            excludes += setOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
         }
         resources {
             excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/LICENSE*", "/META-INF/NOTICE*")
