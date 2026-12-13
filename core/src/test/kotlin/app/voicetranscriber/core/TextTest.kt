@@ -40,6 +40,12 @@ class TextTest {
         assertEquals(listOf(false, false, false, true), res[2].map { it.changed })
     }
 
+    @Test fun tidySpacingOnlyTouchesWhitespace() {
+        assertEquals("Hallo Anna. Ich bin im Büro, kannst du kommen? Danke!", Tokens.tidySpacing("Hallo Anna . Ich bin im Büro , kannst du kommen ? Danke !"))
+        assertEquals("Version 2.5 ist da", Tokens.tidySpacing("Version 2.5 ist da"))
+        assertEquals("Uhrzeit 7:30 passt.", Tokens.tidySpacing("Uhrzeit 7:30 passt ."))
+    }
+
     @Test fun joinSegmentsCleansSpacing() {
         assertEquals("Hallo Welt. Wie geht's?", Tokens.joinSegments(listOf(" Hallo Welt. ", "", "Wie  geht's? ")))
     }

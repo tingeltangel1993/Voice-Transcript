@@ -265,7 +265,11 @@ private fun ModelCard(
             Spacer(Modifier.height(4.dp))
             InfoRow("Hersteller / Projekt", spec.vendor)
             InfoRow("Modellfamilie", spec.family)
-            InfoRow("Sprachen", if (spec.languages.size > 6) "${spec.languages.size} Sprachen inkl. Deutsch" else spec.languages.joinToString { languageName(it) })
+            InfoRow("Sprachen", when {
+                spec.family == "Whisper" -> "99 Sprachen inkl. Deutsch"
+                spec.languages.size > 6 -> "${spec.languages.size} Sprachen inkl. Deutsch"
+                else -> spec.languages.joinToString { languageName(it) }
+            })
             InfoRow("Download", Format.bytes(spec.archiveBytes))
             InfoRow("Speicherbedarf", Format.bytes(spec.installedBytes))
             InfoRow("Arbeitsspeicher (ca.)", Format.bytes(spec.ramBytes))

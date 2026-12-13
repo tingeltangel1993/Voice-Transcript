@@ -56,7 +56,14 @@ object Tokens {
 
     /** Joins segment transcripts into one text with clean spacing. */
     fun joinSegments(parts: List<String>): String =
-        parts.map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ")
+        tidySpacing(parts.map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" "))
+
+    /**
+     * Purely typographic cleanup, the words are never changed: removes spaces before
+     * punctuation ("Anna ." -> "Anna.", some NeMo models emit this) and collapses repeated spaces.
+     */
+    fun tidySpacing(text: String): String =
+        text.replace(Regex("[ \\t]+([.,!?;:])(?=\\s|$)"), "$1")
             .replace(Regex("[ \\t]{2,}"), " ")
             .trim()
 }

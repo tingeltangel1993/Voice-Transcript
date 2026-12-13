@@ -58,6 +58,7 @@ object ModelCatalog {
     const val RUNTIME = "sherpa-onnx 2.0.4 (ONNX Runtime, CPU, arm64-v8a)"
     private const val RELEASE = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/"
 
+    /** Whisper supports 99 languages; listed here are the most common ones (used for checks like "supports German"). */
     private const val WHISPER_LANGS =
         "de,en,fr,es,it,nl,pt,pl,tr,ru,uk,cs,sv,da,no,fi,hu,ro,el,bg,hr,sk,sl,lt,lv,et,ca,ar,he,fa,hi,ja,ko,zh,vi,id,th"
     private val PARAKEET_LANGS = listOf(
@@ -119,14 +120,14 @@ object ModelCatalog {
         whisper(
             "medium", "Whisper Medium",
             "614b1172557049069d846c29d9399640bce83a4dd6c580decebd9ce2a4f32c33", 1_931_372_882,
-            enc = 374_196_283, dec = 571_059_257, ram = 3_000_000_000, quality = 4, speed = 1,
-            description = "Hohe Qualität, aber deutlich langsamer als Turbo und speicherhungrig.",
+            enc = 374_196_283, dec = 571_059_257, ram = 3_200_000_000, quality = 5, speed = 1,
+            description = "Sehr genau, aber langsam (etwa 5× langsamer als Turbo) und speicherhungrig.",
         ),
         whisper(
             "turbo", "Whisper Turbo",
             "b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22", 563_790_207,
-            enc = 674_716_297, dec = 361_080_764, ram = 2_700_000_000, quality = 5, speed = 3,
-            description = "large-v3-turbo: sehr hohe Qualität, schneller als Medium. Braucht viel RAM.",
+            enc = 674_716_297, dec = 361_080_764, ram = 2_500_000_000, quality = 5, speed = 3,
+            description = "large-v3-turbo: genaueste Erkennung im Test, deutlich schneller als Medium. Braucht viel RAM.",
         ),
         ModelSpec(
             id = "parakeet-tdt-0.6b-v3",
@@ -134,7 +135,7 @@ object ModelCatalog {
             vendor = "NVIDIA (Gewichte) · k2-fsa/sherpa-onnx (ONNX-Export)",
             family = "NeMo Parakeet (FastConformer-TDT)",
             languages = PARAKEET_LANGS,
-            description = "25 europäische Sprachen inkl. Deutsch, mit Satzzeichen. Sehr schnell und genau.",
+            description = "25 europäische Sprachen inkl. Deutsch, mit Satzzeichen. Mit Abstand am schnellsten und sehr genau – Empfehlung.",
             engine = EngineKind.NEMO_TRANSDUCER,
             archiveUrl = "${RELEASE}sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
             archiveSha256 = "1495e91b59d7fc53ddca91f3431758ec99f8fa253fdb0e1e851be0f72b14b0f9",
@@ -145,8 +146,8 @@ object ModelCatalog {
                 ModelFile(FileRole.JOINER, "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx", 6_355_277),
                 ModelFile(FileRole.TOKENS, "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt", 93_939),
             ),
-            ramBytes = 1_350_000_000,
-            quality = 5,
+            ramBytes = 1_300_000_000,
+            quality = 4,
             speed = 5,
             runtime = RUNTIME,
             license = "CC-BY-4.0",
