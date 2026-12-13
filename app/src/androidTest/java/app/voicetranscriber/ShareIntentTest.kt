@@ -60,7 +60,7 @@ class ShareIntentTest {
         assertTrue(pm.queryIntentActivities(multi, 0).isNotEmpty())
     }
 
-    @Test fun importerCopiesViaContentResolver() = runBlocking {
+    @Test fun importerCopiesViaContentResolver(): Unit = runBlocking {
         val src = TestAssets.file("whatsapp_kurz.opus")
         val imported = AudioImporter(context).import(Uri.fromFile(src))
         assertTrue(imported.file.exists())

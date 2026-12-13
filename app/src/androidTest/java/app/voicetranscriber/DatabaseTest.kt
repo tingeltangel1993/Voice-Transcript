@@ -23,7 +23,7 @@ class DatabaseTest {
         audioDurationMs = 1000, modelId = "whisper-tiny", modelName = "Whisper Tiny", processingMs = 100,
     )
 
-    @Test fun persistsAcrossReopenAndSearches() = runBlocking {
+    @Test fun persistsAcrossReopenAndSearches(): Unit = runBlocking {
         val name = "test-db-${System.nanoTime()}.db"
         var db = Room.databaseBuilder(context, AppDatabase::class.java, name).build()
         val id = db.transcriptions().insert(entity("PTT-1.opus", "Wir treffen uns am Bahnhof"))
@@ -42,7 +42,7 @@ class DatabaseTest {
         context.deleteDatabase(name)
     }
 
-    @Test fun dictionaryTermsAreUnique() = runBlocking {
+    @Test fun dictionaryTermsAreUnique(): Unit = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
         db.dictionary().upsert(DictionaryEntity(term = "Meyer"))
         val e = db.dictionary().getAll().single()

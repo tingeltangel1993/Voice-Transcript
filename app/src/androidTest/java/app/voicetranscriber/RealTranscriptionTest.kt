@@ -58,6 +58,8 @@ class RealTranscriptionTest {
         val cm = context.getSystemService(ConnectivityManager::class.java)
         val online = cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
         android.util.Log.i("RealTranscriptionTest", "network available during test: $online")
+        val requireOffline = InstrumentationRegistry.getArguments().getString("requireOffline") == "true"
+        if (requireOffline) assertTrue(!online && cm.activeNetwork == null, "Test must run without any network, but a network is active")
 
         val samples = AudioDecoder().decode(TestAssets.file("whatsapp_kurz.opus"))
         val engine = SherpaOnnxEngine.create(spec.id, store.dir(spec), EngineOptions(language = "de", numThreads = 2))
